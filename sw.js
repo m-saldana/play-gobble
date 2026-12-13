@@ -1,6 +1,6 @@
-const revision = 'n5Eq7OYJWKTAsK5OfHWdNWvZLuVmU+5A87RzK6bwTuw='
+const revision = '0sx6tEui0oeXd0RnF+fpRY9+LPQ904jdG6MW4tIut/U='
 const assets = {
-  "./": "sha256-PFmwKRQPqSN7lALMMnISnZMtYG8eKRbknalQRiDL5Mw=",
+  "./": "sha256-hYEKqdMzenJDLS6KoM9p10PFK3Xh3u4Ctj8BaeWprNI=",
   "./manifest.webmanifest": "sha256-Yn/RinOevnuqh/wuP0VpRoRI3QzfLLdth9inh2O2yAc=",
   "./icon.svg": "sha256-avARapyLkVxoyZ5zSWmFVg5jm9aN4Htl9IfUSEoYGt0=",
   "./icon-167.png": "sha256-XIH8MeEmI7Q0lkXKxzXSFa5Wu7TuLCKTKuRC3FkLq9g=",
