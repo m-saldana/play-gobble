@@ -1,7 +1,7 @@
-const revision = 'SE+C8xZHlxvAbV3wv57qbpURxQnrOJPPqonKfMvDZAE='
+const revision = 'c48X+UQiZC07Y7kj2YqjFlLJ0TbPCM87DWqjWgXqnss='
 const assets = {
-  "./": "sha256-RefxSi9O4y7D8/6FOItN6zR5OpNw6MOrOebdd8/p5Ac=",
-  "./manifest.webmanifest": "sha256-T/unSKwgeWjqeL8TYZVxYR3zgWouOAFJ63+om/b+538=",
+  "./": "sha256-VxSv/Qz969m58FsbyezZiCs7y1/ZLvYJT4gH41bGjbg=",
+  "./manifest.webmanifest": "sha256-ecvnxR6L6+1cmppJ92BBYpZSmFO4VgL//qxJMCDky+g=",
   "./icon.svg": "sha256-avARapyLkVxoyZ5zSWmFVg5jm9aN4Htl9IfUSEoYGt0=",
   "./icon-167.png": "sha256-XIH8MeEmI7Q0lkXKxzXSFa5Wu7TuLCKTKuRC3FkLq9g=",
   "./icon-180.png": "sha256-XzFXlDSYxOjSTJOuV+8tuyIpN8tOsPOVTTsU9CLSaN8=",
@@ -32,8 +32,10 @@ async function precache() {
 }
 
 self.addEventListener('install', (event) => {
-  // Keep the default waiting phase so an update never interrupts a game.
-  event.waitUntil(precache())
+  // The game is one self-contained HTML file. Activate only after every
+  // asset verifies, so the next launch gets the update even with a suspended
+  // window. Existing games continue running their original code in memory.
+  event.waitUntil(precache().then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (event) => {
